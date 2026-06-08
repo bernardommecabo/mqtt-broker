@@ -23,7 +23,7 @@ public class Client {
             System.out.println("===== Create your user =====");
             System.out.print("Write your username: ");
             String userName = scanner.nextLine();
-            outputStream.writeObject(new Message(MessageType.CONNECT, null, null, userName));
+            outputStream.writeObject(Message.of(MessageType.CONNECT, null, null, userName));
             outputStream.flush();
 
             startListeningThread(inputStream);
@@ -38,19 +38,19 @@ public class Client {
                         System.out.println("===== Create Topic =====");
                         System.out.print("Topic name: ");
                         String topicName = scanner.nextLine();
-                        outputStream.writeObject(new Message(MessageType.CREATE, topicName, null, userName));
+                        outputStream.writeObject(Message.control(MessageType.CREATE, topicName, userName));
                     }
                     case "2" -> {
                         System.out.println("===== Subscribe Topic =====");
                         System.out.print("Topic name: ");
                         String topicName = scanner.nextLine();
-                        outputStream.writeObject(new Message(MessageType.SUBSCRIBE, topicName, null, userName));
+                        outputStream.writeObject(Message.control(MessageType.SUBSCRIBE, topicName, userName));
                     }
                     case "3" -> {
                         System.out.println("===== Subscribe Topic =====");
                         System.out.print("Topic name: ");
                         String topicName = scanner.nextLine();
-                        outputStream.writeObject(new Message(MessageType.UNSUBSCRIBE, topicName, null, userName));
+                        outputStream.writeObject(Message.control(MessageType.UNSUBSCRIBE, topicName, userName));
                     }
                     case "4" -> {
                         System.out.println("===== Publish Message =====");
@@ -58,10 +58,10 @@ public class Client {
                         String topicName = scanner.nextLine();
                         System.out.print("Message: ");
                         String message = scanner.nextLine();
-                        outputStream.writeObject(new Message(MessageType.PUBLISH, topicName, message, userName));
+                        outputStream.writeObject(Message.of(MessageType.PUBLISH, topicName, message, userName));
                     }
                     case "0" -> {
-                        outputStream.writeObject(new Message(MessageType.DISCONNECT, null, null, userName));
+                        outputStream.writeObject(Message.control(MessageType.DISCONNECT, null, userName));
                         running = false;
                     }
                     default -> System.out.println("ERROR, INVALID OPTION!");
@@ -88,7 +88,7 @@ public class Client {
             try {
                 while (true) {
                     Message msg = (Message) inputStream.readObject();
-                    System.out.println("\n[NOTIFICATION] Topic: " + msg.topic() + " | Message: " + msg.payload());
+                    System.out.println("\n[NOTIFICATION] Topic: " + msg.topic() + " | Message: " + msg.payload() + " | Sender: " + msg.senderId());
                 }
             } catch (Exception e) {
                 System.out.println("Connection error!");

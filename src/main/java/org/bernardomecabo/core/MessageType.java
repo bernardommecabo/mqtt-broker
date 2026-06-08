@@ -6,5 +6,10 @@ public enum MessageType {
     PUBLISH,
     SUBSCRIBE,
     UNSUBSCRIBE,
-    DISCONNECT
+    DISCONNECT,
+    FETCH,
+    ACK,
+    BUFFER_STATUS,
+    AUTH_OK,
+    AUTH_FAILED
 }

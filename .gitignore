@@ -37,3 +37,10 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Certificates
+/resources/broker.jks
+/resources/broker.cer
+/resources/client.jks
+/resources/client.csr
+/resources/client.cer
